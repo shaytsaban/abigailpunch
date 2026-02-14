@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אביגיל ולקוב | שירותי תוכן, משרד ובק-אופיס</title>
+    <meta name="description"
+        content="אביגיל ולקוב - שירותי תוכן מקצועיים, ניהול משרד ובק-אופיס. פתרונות עסקיים מותאמים אישית לעסק שלך.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --navy: #0a1628;
+            --navy-light: #132040;
+            --navy-mid: #1a2d55;
+            --gold: #d4a843;
+            --gold-light: #e8c46e;
+            --gold-glow: rgba(212, 168, 67, .25);
+            --white: #f8f6f0;
+            --gray: #b0b8c8;
+            --glass: rgba(255, 255, 255, .06);
+            --glass-border: rgba(255, 255, 255, .1);
+            --radius: 16px;
+            --transition: all .4s cubic-bezier(.25, .8, .25, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: var(--navy);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.7
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: var(--transition)
+        }
+
+        a:hover {
+            color: var(--gold-light)
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative
+        }
+
+        h2.section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        p.section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 60px
+        }
+
+        .glass {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-family: 'Heebo', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition)
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            box-shadow: 0 4px 24px var(--gold-glow)
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px var(--gold-glow);
+            color: var(--navy)
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold)
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px)
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .8s ease, transform .8s ease
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: var(--transition)
+        }
+
+        nav.scrolled {
+            background: rgba(10, 22, 40, .92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 12px 0;
+            box-shadow: 0 2px 32px rgba(0, 0, 0, .3)
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--gold)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            font-size: .95rem;
+            position: relative
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition)
+        }
+
+        .nav-links a:hover {
+            color: var(--gold)
+        }
+
+        .nav-links a:hover::after {
+            width: 100%
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: var(--transition)
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(26, 45, 85, .8), transparent 70%), radial-gradient(ellipse at 70% 80%, rgba(212, 168, 67, .08), transparent 50%)
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 24px
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            animation: pulse-border 3s infinite
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--gray);
+            margin-bottom: 40px;
+            line-height: 1.8
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: .3;
+            animation: float-particle linear infinite
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0
+            }
+
+            10% {
+                opacity: .4
+            }
+
+            90% {
+                opacity: .4
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        @keyframes pulse-border {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 var(--gold-glow)
+            }
+
+            50% {
+                box-shadow: 0 0 0 12px transparent
+            }
+        }
+
+        /* ABOUT */
+        #about .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center
+        }
+
+        .about-image {
+            position: relative
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--navy-mid), var(--navy-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            border: 1px solid var(--glass-border)
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 32px
+        }
+
+        .about-stat {
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            flex: 1
+        }
+
+        .about-stat .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+            display: block
+        }
+
+        .about-stat .label {
+            font-size: .8rem;
+            color: var(--gray)
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 16px
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 16px
+        }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px
+        }
+
+        .service-card {
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: right
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1)
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .3);
+            border-color: rgba(212, 168, 67, .2)
+        }
+
+        .service-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(212, 168, 67, .15), rgba(212, 168, 67, .05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: .95rem;
+            line-height: 1.7
+        }
+
+        /* WHY US */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 36px 24px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition)
+        }
+
+        .why-card:hover {
+            border-color: rgba(212, 168, 67, .3);
+            transform: translateY(-4px)
+        }
+
+        .why-card .icon {
+            font-size: 2.4rem;
+            margin-bottom: 16px
+        }
+
+        .why-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .why-card p {
+            color: var(--gray);
+            font-size: .9rem
+        }
+
+        .counters {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap
+        }
+
+        .counter {
+            text-align: center
+        }
+
+        .counter .num {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+            display: block
+        }
+
+        .counter .label {
+            color: var(--gray);
+            font-size: .95rem
+        }
+
+        /* PROCESS */
+        .process-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 44px;
+            right: 12.5%;
+            left: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            opacity: .3
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 1
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--navy);
+            box-shadow: 0 4px 24px var(--gold-glow)
+        }
+
+        .process-step h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .process-step p {
+            color: var(--gray);
+            font-size: .88rem
+        }
+
+        /* TESTIMONIALS */
+        .testimonial-carousel {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            min-height: 240px
+        }
+
+        .testimonial-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity .6s ease, transform .6s ease;
+            padding: 40px;
+            border-radius: var(--radius);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .testimonial-slide.active {
+            opacity: 1;
+            transform: translateX(0)
+        }
+
+        .testimonial-slide .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            letter-spacing: 4px
+        }
+
+        .testimonial-slide blockquote {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-style: italic
+        }
+
+        .testimonial-slide .author {
+            color: var(--gold);
+            font-weight: 600
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px
+        }
+
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none
+        }
+
+        .carousel-dots .dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow)
+        }
+
+        /* CONTACT */
+        #contact {
+            background: linear-gradient(180deg, var(--navy), var(--navy-light))
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            margin-bottom: 32px
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            color: var(--gray)
+        }
+
+        .contact-detail .ci {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--white);
+            font-family: 'Heebo', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            backdrop-filter: blur(8px)
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--gray)
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-glow)
+        }
+
+        .contact-form textarea {
+            min-height: 140px;
+            resize: vertical
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--glass-border);
+            text-align: center
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: .9rem
+        }
+
+        /* WHATSAPP FAB */
+        .whatsapp-fab {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25d366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 24px rgba(37, 211, 102, .4);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none
+        }
+
+        .whatsapp-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(37, 211, 102, .5)
+        }
+
+        .whatsapp-fab svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            #about .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center
+            }
+
+            .about-image {
+                order: -1
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+
+            .process-timeline {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .process-timeline::before {
+                display: none
+            }
+        }
+
+        @media(max-width:700px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--navy-light);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 24px;
+                transition: var(--transition);
+                box-shadow: -4px 0 32px rgba(0, 0, 0, .5)
+            }
+
+            .nav-links.open {
+                right: 0
+            }
+
+            .hamburger {
+                display: flex
+            }
+
+            .process-timeline {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .counters {
+                gap: 32px
+            }
+
+            section {
+                padding: 70px 0
+            }
+        }
+
+        @media(max-width:480px) {
+            .process-timeline {
+                grid-template-columns: 1fr
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center
+            }
+
+            .about-stats {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#hero" class="nav-logo">אביגיל ולקוב</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">אודות</a></li>
+                <li><a href="#services">שירותים</a></li>
+                <li><a href="#why">למה אנחנו</a></li>
+                <li><a href="#process">תהליך העבודה</a></li>
+                <li><a href="#testimonials">המלצות</a></li>
+                <li><a href="#contact">צור קשר</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="תפריט">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <span class="hero-badge">✦ פתרונות עסקיים מקצועיים ✦</span>
+            <h1>ניהול <span>חכם</span> של העסק שלך<br>מתחיל כאן</h1>
+            <p>שירותי תוכן, ניהול משרד ובק-אופיס ברמה הגבוהה ביותר.<br>אנחנו מטפלים בכל מה שמאחורי הקלעים — כדי שתוכלו
+                להתמקד בצמיחה.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-gold">בואו נדבר ←</a>
+                <a href="#services" class="btn btn-outline">השירותים שלנו</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <div class="about-image-placeholder">👩‍💼</div>
+                    <div class="about-stats">
+                        <div class="about-stat"><span class="num" data-target="10">0</span><span class="label">שנות
+                                ניסיון</span></div>
+                        <div class="about-stat"><span class="num" data-target="200">0</span><span
+                                class="label">פרויקטים</span></div>
+                        <div class="about-stat"><span class="num" data-target="98">0</span><span class="label">% שביעות
+                                רצון</span></div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <h2 class="section-title" style="text-align:right">הכירו את אביגיל</h2>
+                    <h3>מקצועיות, מסירות ותשומת לב לפרטים</h3>
+                    <p>אני אביגיל ולקוב, ואני מאמינה שכל עסק מצליח צריך גב חזק. עם ניסיון עשיר בניהול משרד, כתיבת תוכן
+                        ושירותי בק-אופיס, אני מספקת פתרונות מקצועיים שמאפשרים לבעלי עסקים להתמקד במה שהם עושים הכי טוב.
+                    </p>
+                    <p>הגישה שלי משלבת דיוק ויצירתיות — כל לקוח מקבל שירות מותאם אישית, עם תשומת לב לכל פרט ופרט.
+                        מהמשימה הקטנה ביותר ועד לפרויקטים מורכבים, אני כאן כדי להבטיח שהכל עובד כמו שעון.</p>
+                    <a href="#contact" class="btn btn-gold" style="margin-top:16px">קבעו שיחת ייעוץ חינם</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title reveal">השירותים שלנו</h2>
+            <p class="section-subtitle reveal">פתרונות מקצועיים לכל צורך עסקי — הכל תחת קורת גג אחת</p>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">✍️</div>
+                    <h3>שירותי תוכן</h3>
+                    <p>כתיבת תוכן שיווקי, עריכה לשונית, ניהול בלוג, כתיבת מאמרים מקצועיים ותוכן לרשתות חברתיות. תוכן
+                        שמדבר ומניע לפעולה.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🏢</div>
+                    <h3>ניהול משרד</h3>
+                    <p>ניהול יומן, תיאום פגישות, טיפול בהתכתבויות, ארגון מסמכים וניהול שוטף של כל הפעילות המשרדית — כדי
+                        שהכל יעבוד חלק.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">⚙️</div>
+                    <h3>שירותי בק-אופיס</h3>
+                    <p>ניהול חשבוניות, מעקב תשלומים, הנהלת חשבונות בסיסית, הזנת נתונים ותמיכה אדמיניסטרטיבית מלאה לעסק
+                        שלך.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🤝</div>
+                    <h3>עוזרת אישית וירטואלית</h3>
+                    <p>ליווי אישי מרחוק — ניהול משימות, מחקר, הכנת מצגות ודוחות, וכל מה שצריך כדי לפנות לך זמן למה שבאמת
+                        חשוב.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why">
+        <div class="container">
+            <h2 class="section-title reveal">למה לבחור בנו?</h2>
+            <p class="section-subtitle reveal">הערכים שמנחים אותנו בכל פרויקט</p>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="icon">🎯</div>
+                    <h3>דיוק ומקצועיות</h3>
+                    <p>כל משימה מבוצעת ברמה הגבוהה ביותר, עם תשומת לב מלאה לפרטים</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">⚡</div>
+                    <h3>זמינות ומהירות</h3>
+                    <p>תגובה מהירה ועמידה בלוחות זמנים — תמיד</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">🔒</div>
+                    <h3>דיסקרטיות מלאה</h3>
+                    <p>סודיות ושמירה על פרטיות המידע העסקי שלך</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="icon">💡</div>
+                    <h3>פתרונות יצירתיים</h3>
+                    <p>חשיבה מחוץ לקופסה והתאמה אישית לכל לקוח</p>
+                </div>
+            </div>
+            <div class="counters reveal">
+                <div class="counter"><span class="num" data-target="500">0</span><span class="label">+ משימות
+                        שהושלמו</span></div>
+                <div class="counter"><span class="num" data-target="50">0</span><span class="label">+ לקוחות
+                        מרוצים</span></div>
+                <div class="counter"><span class="num" data-target="10">0</span><span class="label">+ שנות ניסיון</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+        <div class="container">
+            <h2 class="section-title reveal">תהליך העבודה</h2>
+            <p class="section-subtitle reveal">ארבעה שלבים פשוטים לשיתוף פעולה מוצלח</p>
+            <div class="process-timeline reveal">
+                <div class="process-step">
+                    <div class="step-num">1</div>
+                    <h3>שיחת היכרות</h3>
+                    <p>נכיר את העסק שלך, נבין את הצרכים ונגדיר יחד את היעדים</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">2</div>
+                    <h3>תכנון ואפיון</h3>
+                    <p>נבנה תוכנית עבודה מפורטת ומותאמת אישית לעסק שלך</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">3</div>
+                    <h3>ביצוע מקצועי</h3>
+                    <p>נתחיל לעבוד — עדכונים שוטפים ושקיפות מלאה לאורך כל הדרך</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">4</div>
+                    <h3>ליווי שוטף</h3>
+                    <p>תמיכה מתמשכת ושיפור מתמיד כדי להבטיח הצלחה לאורך זמן</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title reveal">מה הלקוחות אומרים</h2>
+            <p class="section-subtitle reveal">הלקוחות שלנו הם השגרירים הטובים ביותר שלנו</p>
+            <div class="testimonial-carousel reveal">
+                <div class="testimonial-slide active">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"אביגיל שינתה את הדרך שבה העסק שלי מתנהל. מאז שהתחלנו לעבוד יחד, הכל מאורגן, יעיל
+                        ומקצועי. ממליצה בחום!"</blockquote>
+                    <span class="author">— מיכל כ., בעלת עסק</span>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"התוכן השיווקי שאביגיל כתבה עבורנו העלה את ההמרות ב-40%. מקצועית, יצירתית ותמיד עומדת
+                        בזמנים."</blockquote>
+                    <span class="author">— דני ר., מנכ"ל סטארטאפ</span>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="stars">★★★★★</div>
+                    <blockquote>"סוף סוף מצאתי מישהי שאני סומך עליה עם הבק-אופיס. אביגיל מנהלת את כל החשבוניות והתשלומים
+                        בצורה מושלמת."</blockquote>
+                    <span class="author">— אורי ג., יועץ עסקי</span>
+                </div>
+            </div>
+            <div class="carousel-dots">
+                <button class="dot active" data-slide="0" aria-label="המלצה 1"></button>
+                <button class="dot" data-slide="1" aria-label="המלצה 2"></button>
+                <button class="dot" data-slide="2" aria-label="המלצה 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title reveal">בואו נדבר</h2>
+            <p class="section-subtitle reveal">השאירו פרטים ונחזור אליכם בהקדם — או שלחו הודעה ישירה בוואטסאפ</p>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>נשמח לשמוע מכם</h3>
+                    <p>אם אתם מחפשים שירותי תוכן, ניהול משרד או בק-אופיס — אנחנו כאן בשבילכם. צרו קשר ונתחיל לעבוד יחד.
+                    </p>
+                    <div class="contact-detail">
+                        <div class="ci">📞</div><span>054-XXX-XXXX</span>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="ci">✉️</div><span>avigail@example.com</span>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="ci">📍</div><span>ישראל — שירות מרחוק ארצי</span>
+                    </div>
+                </div>
+                <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+                    <input type="text" name="name" placeholder="שם מלא" required>
+                    <input type="email" name="email" placeholder="כתובת אימייל" required>
+                    <input type="tel" name="phone" placeholder="טלפון">
+                    <textarea name="message" placeholder="ספרו לנו על הצרכים שלכם..." required></textarea>
+                    <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">שליחה
+                        ✦</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p style="margin-bottom:8px;font-size:1.1rem;color:var(--gold);font-weight:600">אביגיל ולקוב — שירותי תוכן,
+                משרד ובק-אופיס</p>
+            <p>© 2026 כל הזכויות שמורות | נבנה עם ❤️</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FAB -->
+    <a href="https://wa.me/972XXXXXXXXXX" target="_blank" class="whatsapp-fab" aria-label="שלחו הודעה בוואטסאפ">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <script>
+        // Particles
+        !function () { const c = document.getElementById('particles'); for (let i = 0; i < 20; i++) { const p = document.createElement('div'); p.className = 'particle'; p.style.cssText = `right:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${2 + Math.random() * 4}px;height:${2 + Math.random() * 4}px;animation-duration:${8 + Math.random() * 12}s;animation-delay:${Math.random() * 8}s`; c.appendChild(p) } }();
+
+        // Navbar scroll
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger'), navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => { navLinks.classList.toggle('open'); hamburger.classList.toggle('active') });
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); if (e.target.querySelectorAll('[data-target]').length) animateCounters(e.target) } }) }, { threshold: .15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Counter animation
+        function animateCounters(parent) { parent.querySelectorAll('[data-target]').forEach(el => { const target = +el.dataset.target; if (el.dataset.done) return; el.dataset.done = 1; let cur = 0; const step = target / 60; const timer = setInterval(() => { cur += step; if (cur >= target) { el.textContent = target; clearInterval(timer) } else { el.textContent = Math.floor(cur) } }, 25) }) }
+
+        // Testimonial carousel
+        const slides = document.querySelectorAll('.testimonial-slide'), dots = document.querySelectorAll('.carousel-dots .dot');
+        let current = 0;
+        function showSlide(i) { slides.forEach(s => { s.classList.remove('active'); s.style.transform = 'translateX(60px)' }); dots.forEach(d => d.classList.remove('active')); slides[i].classList.add('active'); slides[i].style.transform = 'translateX(0)'; dots[i].classList.add('active'); current = i }
+        dots.forEach(d => d.addEventListener('click', () => showSlide(+d.dataset.slide)));
+        setInterval(() => showSlide((current + 1) % slides.length), 5000);
+
+        // Form submit
+        function handleSubmit(e) { e.preventDefault(); const fd = new FormData(e.target); const name = fd.get('name'), email = fd.get('email'), phone = fd.get('phone'), msg = fd.get('message'); const body = `שם: ${name}%0Aאימייל: ${email}%0Aטלפון: ${phone}%0A%0A${msg}`; window.open(`mailto:avigail@example.com?subject=פנייה מהאתר - ${name}&body=${body}`); alert('תודה! פנייתך נשלחה בהצלחה ✓'); e.target.reset() }
+    </script>
+</body>
+
+</html>
